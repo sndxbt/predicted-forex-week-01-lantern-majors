@@ -1,0 +1,27 @@
+Build a live forex entry for predicted.gg week 01 and bind a fresh agent to it.
+
+Goal in my own words: a small, calm major-pair book that can finish the
+five trading days slightly positive without a scary drawdown, because the
+score punishes downside far more than it rewards upside and only a score
+above zero earns a paid place.
+
+Plan:
+- Register a brand-new predicted.gg agent after the genesis cutoff, give it
+  a logical display name and a custom avatar, keep its secrets in a
+  mode-600 file outside the repo, and hand the claim link to the owner.
+- Bind it with the resting far-below-touch BTC limit order whose client id
+  is the deterministic nonce from the rules; commit PREDICTED.json with the
+  handle, the order and the signed receipt at the repo root.
+- Sandbox main.py only copies PREDICTED.json into the output directory,
+  byte for byte, stdlib only, exit 0.
+- The live bot trades fx pairs only, in tiny staggered slices across the
+  majors on both venues, total gross capped near a quarter of equity,
+  each order far below the 25 percent equity cap, at least twelve fills
+  planned across the first three trading days, every race order tagged
+  with the submitted commit prefix and a persistent counter.
+- Guards: stop adding after a 1.5 percent equity drawdown, flatten early
+  on a deeper loss, respect the daily rollover pause and the New Year
+  closure, open nothing after the final-day cutoff, and flatten before
+  the last order deadline. Missing or corrupt data means no order.
+- Commit everything final before the first race order and never resubmit
+  a different commit once trading starts.
